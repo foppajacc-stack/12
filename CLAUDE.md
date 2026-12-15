@@ -65,6 +65,10 @@ The full stack runs at `https://localhost:8443` when using Docker Compose. Copy 
 
 To install or operate PentAGI on a Windows 11 desktop, use the `pentagi-windows` skill (`.claude/skills/pentagi-windows/SKILL.md`, also loaded by Grok Build). It drives `scripts/windows/pentagi.ps1`, which automates `docs/wiki/Installation.md` end to end. Always run it with `-NonInteractive`, never read or print `.env`, `%USERPROFILE%\.pentagi\keys.env`, or `%USERPROFILE%\.pentagi\admin-credentials.txt`, and hand UAC prompts, restarts, the Docker Desktop license, and API-key entry to the user.
 
+### Apify (MCP)
+
+`.mcp.json` registers the Apify MCP server (`https://mcp.apify.com`) for this project; Claude Code and Grok Build both load it. Authentication is OAuth in the agent (`/mcp` in Claude Code, `/mcps` then `i` in Grok Build); never put an Apify token in the repo. Searching Apify Store and reading Actor details or docs is free. Running an Actor uses the user's Apify credits, so state the Actor, input, and expected cost and get the user's confirmation before each run. Only collect data the user is entitled to use, and never gather personal data about private individuals.
+
 ## Architecture
 
 ### Backend Package Structure

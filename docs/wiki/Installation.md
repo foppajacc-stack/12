@@ -76,6 +76,19 @@ grok -p "Use the pentagi-windows skill to install PentAGI"
 
 Headless runs still need you to approve shell commands unless you enable your tool's auto-approve mode. Only do that on a machine you trust.
 
+### Apify in Claude Code and Grok Build
+
+The repository's `.mcp.json` adds the [Apify MCP server](https://docs.apify.com/mcp), which lets either agent search Apify Store, run Actors, and read their results. Both tools load this file when you open the repository; approve the project MCP server when asked.
+
+To sign in to your Apify account:
+
+- **Claude Code:** run `/mcp`, select `apify`, then choose Authenticate and allow access in the browser.
+- **Grok Build:** run `/mcps`, select the Apify server (marked "needs auth"), and press `i` to start the browser sign-in.
+
+Searching the Store and reading Actor details work without signing in. Running Actors uses your Apify credits; the agent is instructed to confirm each run with you first. You can revoke access at any time in Apify Console under Settings, Integrations.
+
+For Apify's extra workflow skills, you can also install its official plugin: `/plugin install apify` in the Claude Code CLI, or `grok plugin install apify/apify-grok-build-plugin` for Grok Build. Apify notes that plugin support in the Claude Code desktop app is still in development; the `.mcp.json` setup above does not depend on the plugin.
+
 ## Option A: Interactive installer (recommended)
 
 The installer is a terminal UI that checks your system, writes a `.env` with sensible defaults, walks you through LLM and search provider setup, generates secure credentials and SSL certificates, and starts the stack.
