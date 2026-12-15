@@ -85,7 +85,16 @@ To sign in to your Apify account:
 - **Claude Code:** run `/mcp`, select `apify`, then choose Authenticate and allow access in the browser.
 - **Grok Build:** run `/mcps`, select the Apify server (marked "needs auth"), and press `i` to start the browser sign-in.
 
-Searching the Store and reading Actor details work without signing in. Running Actors uses your Apify credits; the agent is instructed to confirm each run with you first. You can revoke access at any time in Apify Console under Settings, Integrations.
+With this setup the server answers only after you sign in, including for Store searches. Running Actors uses your Apify credits; the agent is instructed to confirm each run with you first.
+
+To check the connection from a terminal in the repository folder:
+
+```bash
+claude mcp get apify          # "Pending approval" -> "Needs authentication" -> "Connected"
+grok --trust mcp doctor apify # "Auth required" until you sign in, then healthy
+```
+
+`grok mcp list` shows only servers from Grok's own config files, so it does not list the `.mcp.json` server; use `grok mcp doctor` instead. You can revoke access at any time in Apify Console under Settings, Integrations.
 
 For Apify's extra workflow skills, you can also install its official plugin: `/plugin install apify` in the Claude Code CLI, or `grok plugin install apify/apify-grok-build-plugin` for Grok Build. Apify notes that plugin support in the Claude Code desktop app is still in development; the `.mcp.json` setup above does not depend on the plugin.
 
