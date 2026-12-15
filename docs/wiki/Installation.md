@@ -10,6 +10,7 @@ For a step-by-step first-run walkthrough that also covers testing your LLM and e
 ## Contents
 
 - [Requirements](#requirements)
+- [Windows 11: one-command setup](#windows-11-one-command-setup)
 - [Option A: Interactive installer (recommended)](#option-a-interactive-installer-recommended)
 - [Option B: Manual Docker Compose](#option-b-manual-docker-compose)
 - [First login](#first-login)
@@ -34,6 +35,46 @@ For a step-by-step first-run walkthrough that also covers testing your LLM and e
 | LLM provider | At least one: OpenAI, Anthropic, Gemini, AWS Bedrock, Ollama, DeepSeek, GLM, Kimi, Qwen, MiniMax, or a custom OpenAI-compatible server |
 
 PentAGI will not start useful work without at least one configured LLM provider. Search engine keys are optional but improve results.
+
+## Windows 11: one-command setup
+
+On a Windows 11 desktop, `scripts/windows/pentagi.ps1` automates this whole page: it installs WSL2, Git, and Docker Desktop with winget, creates `.env` with random secrets, imports your API keys, moves conflicting ports, starts the stack, tests your providers, replaces the default admin password, and opens the browser. It is safe to re-run at any point.
+
+### By hand
+
+1. Put at least one LLM key in `%USERPROFILE%\.pentagi\keys.env` (one `KEY=value` per line, for example `OPEN_AI_KEY=...`). Search keys such as `TAVILY_API_KEY` go in the same file. Keys in this file take priority over environment variables with the same name.
+2. From a clone of this repository, double-click `scripts\windows\install-pentagi.cmd`, or run:
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\windows\pentagi.ps1
+   ```
+
+3. Approve the Windows administrator (UAC) prompts. If WSL was just installed, restart Windows and run it again. On Docker Desktop's first launch, accept its license agreement.
+
+When it finishes, the new admin password is in `%USERPROFILE%\.pentagi\admin-credentials.txt`, readable only by your Windows account.
+
+Useful flags: `-WithGraphiti`, `-WithLangfuse`, `-WithObservability`, `-Lan` (expose on your network and add a firewall rule), `-SkipTests` (skip the provider tests, which make billable API calls), `-InstallDir <path>`.
+
+Day-2 actions: `-Action status`, `logs`, `start`, `stop`, `update` (git pull, database backup, image pull, restart), `backup`, `uninstall` (add `-RemoveData` to delete all data), `doctor`.
+
+### With Claude Code or Grok Build
+
+The repository ships a `pentagi-windows` skill in `.claude/skills/`, which both Claude Code and Grok Build load. Open the repository folder in either tool (in Grok Build, trust the folder so it loads project skills) and run:
+
+```text
+/pentagi-windows install
+```
+
+or just ask, for example: "Install PentAGI with Graphiti and Langfuse." The agent runs the script without prompts and stops to ask you only for UAC approval, a restart, the Docker license, or a missing API key, which you type into the keys file yourself, never into the chat.
+
+For a single headless run from a terminal:
+
+```powershell
+claude -p "Use the pentagi-windows skill to install PentAGI"
+grok -p "Use the pentagi-windows skill to install PentAGI"
+```
+
+Headless runs still need you to approve shell commands unless you enable your tool's auto-approve mode. Only do that on a machine you trust.
 
 ## Option A: Interactive installer (recommended)
 

@@ -61,6 +61,10 @@ docker build -t local/pentagi:latest .                                        # 
 
 The full stack runs at `https://localhost:8443` when using Docker Compose. Copy `.env.example` to `.env` and fill in at minimum the database and at least one LLM provider key.
 
+### Windows 11 Desktop Automation
+
+To install or operate PentAGI on a Windows 11 desktop, use the `pentagi-windows` skill (`.claude/skills/pentagi-windows/SKILL.md`, also loaded by Grok Build). It drives `scripts/windows/pentagi.ps1`, which automates `docs/wiki/Installation.md` end to end. Always run it with `-NonInteractive`, never read or print `.env`, `%USERPROFILE%\.pentagi\keys.env`, or `%USERPROFILE%\.pentagi\admin-credentials.txt`, and hand UAC prompts, restarts, the Docker Desktop license, and API-key entry to the user.
+
 ## Architecture
 
 ### Backend Package Structure
