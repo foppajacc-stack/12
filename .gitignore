@@ -27,7 +27,9 @@ build/*
 data/*
 .bak/*
 !.gitkeep
-.claude/
+# Claude Code local settings stay private; shared project skills are committed.
+.claude/*
+!.claude/skills/
 
 # IDE
 .idea/
@@ -38,3 +40,9 @@ data/*
 # OS
 Thumbs.db
 
+
+# Windows installer (scripts/windows/pentagi.ps1) local state
+.pentagi-windows.json
+backups/
+/example.*.provider.yml
+/docker-ssl/
