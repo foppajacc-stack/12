@@ -69,6 +69,10 @@ To install or operate PentAGI on a Windows 11 desktop, use the `pentagi-windows`
 
 `.mcp.json` registers the Apify MCP server (`https://mcp.apify.com`) for this project; Claude Code and Grok Build both load it. Authentication is OAuth in the agent (`/mcp` in Claude Code, `/mcps` then `i` in Grok Build); never put an Apify token in the repo. Searching Apify Store and reading Actor details or docs is free. Running an Actor uses the user's Apify credits, so state the Actor, input, and expected cost and get the user's confirmation before each run. Only collect data the user is entitled to use, and never gather personal data about private individuals.
 
+### Fetch (MCP)
+
+`.mcp.json` also registers `mcp-server-fetch`, a local stdio server started with `uvx mcp-server-fetch@2026.12.25` (needs `uv` installed). It fetches web pages and returns them as markdown. The version is pinned; bump it deliberately rather than dropping the pin.
+
 ## Architecture
 
 ### Backend Package Structure
